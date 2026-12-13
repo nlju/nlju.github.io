@@ -343,6 +343,18 @@
     });
 
     hit.addEventListener("focus", wake);
+
+    // A spot can open a dialog instead of a note: the example chart.
+    var dialog = document.getElementById(hit.getAttribute("data-dialog") || "");
+    if (dialog) {
+      hit.addEventListener("click", function () {
+        if (!dialog.open) dialog.showModal();
+        noted();
+      });
+      dialog.querySelector(".chart-close").addEventListener("click", function () { dialog.close(); });
+      // the body wrapper carries the padding, so only the backdrop hits the dialog itself
+      dialog.addEventListener("click", function (e) { if (e.target === dialog) dialog.close(); });
+    }
     if (!note) return;
 
     hit.addEventListener("click", function () {

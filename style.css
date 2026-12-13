@@ -887,6 +887,55 @@ a:hover { color: #FFB098; }
 }
 
 /* ============================================================
+   Example chart overlay
+
+   The live cross-check box opens a native <dialog>: the browser lifts
+   it above everything, keeps keyboard focus inside, closes it on Esc
+   and hands focus back to the box. The backdrop only darkens - never
+   brighter than the page. The image is loading="lazy" inside a closed
+   dialog, so it is not fetched until the first open.
+   ============================================================ */
+
+.chart-dialog {
+  padding: 0;
+  width: min(1280px, 94vw); max-width: none;
+  max-height: 92vh; overflow: auto;
+  background: #0D111C;
+  border: 1px solid rgba(236, 90, 139, 0.36);
+  border-radius: 14px;
+  color: var(--ink);
+}
+.chart-dialog::backdrop { background: rgba(4, 5, 10, 0.82); }
+/* opacity only, on the panel and the backdrop */
+.chart-dialog[open], .chart-dialog[open]::backdrop { animation: ease-up 200ms ease-out; }
+
+.chart-dialog-body { padding: clamp(14px, 2vw, 24px); }
+.chart-dialog-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  margin-bottom: clamp(10px, 1.4vw, 16px);
+}
+.chart-dialog h2 {
+  margin: 0;
+  font-family: var(--f-display); font-weight: 700;
+  font-size: clamp(18px, 2vw, 22px); letter-spacing: -0.02em;
+}
+.chart-close {
+  width: 44px; height: 44px; flex-shrink: 0;
+  margin: -8px -8px -8px 0;
+  display: grid; place-items: center;
+  background: transparent;
+  border: 1px solid transparent; border-radius: 10px;
+  color: var(--ink-3); font-size: 26px; line-height: 1;
+  cursor: pointer;
+}
+.chart-close:hover { color: var(--ink); border-color: rgba(236, 90, 139, 0.5); }
+.chart-dialog img { display: block; width: 100%; height: auto; border-radius: 6px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .chart-dialog[open], .chart-dialog[open]::backdrop { animation: none; }
+}
+
+/* ============================================================
    Snowball page transition
 
    The snowball hits the PROJECTS link, and the screen dims to the
