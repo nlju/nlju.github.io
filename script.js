@@ -347,13 +347,28 @@
     // A spot can open a dialog instead of a note: the example chart.
     var dialog = document.getElementById(hit.getAttribute("data-dialog") || "");
     if (dialog) {
+      var openedAt = 0, armed = false;
       hit.addEventListener("click", function () {
-        if (!dialog.open) dialog.showModal();
+        if (!dialog.open) { dialog.showModal(); openedAt = performance.now(); }
         noted();
       });
       dialog.querySelector(".chart-close").addEventListener("click", function () { dialog.close(); });
-      // the body wrapper carries the padding, so only the backdrop hits the dialog itself
-      dialog.addEventListener("click", function (e) { if (e.target === dialog) dialog.close(); });
+
+      // Close only on a press that starts and ends on the backdrop. A click that
+      // merely lands on the dialog element is not enough: a drag out of the
+      // heading, a press on the dialog's own scrollbar (Firefox), and the second
+      // tap of a double-tap that opened it all do that too.
+      function outside(e) {
+        var r = dialog.getBoundingClientRect();
+        return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+      }
+      dialog.addEventListener("pointerdown", function (e) {
+        armed = e.target === dialog && outside(e) && performance.now() - openedAt > 350;
+      });
+      dialog.addEventListener("click", function (e) {
+        if (armed && e.target === dialog && outside(e)) dialog.close();
+        armed = false;
+      });
     }
     if (!note) return;
 
