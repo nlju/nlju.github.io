@@ -318,6 +318,7 @@
 
   [].forEach.call(document.querySelectorAll(".flow-spot"), function (spot) {
     var hit = spot.querySelector(".flow-hit");
+    var note = spot.querySelector(".flow-note");  // none on a spot that opens a dialog
 
     function noted() { spot.classList.add("noted"); }
 
@@ -335,12 +336,15 @@
     // the pointer itself. Touch is left out: it opens by tap.
     function enter(e) { if (e.pointerType === "mouse") { spot.classList.add("hovering"); wake(); } }
     function leave() { spot.classList.remove("hovering"); }
-    [hit, spot.querySelector(".flow-note")].forEach(function (el) {
+    [hit, note].forEach(function (el) {
+      if (!el) return;
       el.addEventListener("pointerenter", enter);
       el.addEventListener("pointerleave", leave);
     });
 
     hit.addEventListener("focus", wake);
+    if (!note) return;
+
     hit.addEventListener("click", function () {
       spot.classList.remove("hush");
       set(!spot.classList.contains("open"));

@@ -815,6 +815,9 @@ a:hover { color: #FFB098; }
 .spot-sample .flow-note { left: 30.94%; }
 /* out of step with the first coral, so they do not sway in unison */
 .spot-sample .flow-coral { animation-delay: -1.4s; }
+/* x 468, 132 wide. Opens the example chart rather than a note. */
+.spot-check .flow-hit { left: 73.125%; width: 20.625%; border-radius: 5.3% / 18.4%; cursor: zoom-in; }
+.spot-check .flow-coral { animation-delay: -2.4s; }
 
 /* The hint: a small pink coral growing from the box's top-right corner.
    It sways from its base, slowly, until the note has been seen, then
